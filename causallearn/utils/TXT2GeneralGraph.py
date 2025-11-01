@@ -5,7 +5,17 @@ from causallearn.graph.GraphNode import GraphNode
 from causallearn.graph.Node import Node
 
 
-def txt2generalgraph(filename: str) -> GeneralGraph:
+def txt2generalgraph(filename: str, nodes_line_splitter: str = ';') -> GeneralGraph:
+    """
+    Read a txt file and convert it to a GeneralGraph
+    Parameters
+    ----------
+    filename: the path to the txt file
+    nodes_line_splitter: the splitter between nodes in the nodes line
+    Returns
+    -------
+    g: the GeneralGraph
+    """
     g = GeneralGraph([])
     node_map = {}
     with open(filename, "r") as file:
@@ -17,7 +27,7 @@ def txt2generalgraph(filename: str) -> GeneralGraph:
                 next_nodes_line = True
             elif len(line) > 0 and next_nodes_line:
                 next_nodes_line = False
-                nodes = line.split(';')
+                nodes = line.split(nodes_line_splitter)
                 # print(nodes)
                 for node in nodes:
                     node_map[node] = GraphNode(node)
